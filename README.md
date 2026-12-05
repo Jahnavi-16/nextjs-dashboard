@@ -1,69 +1,134 @@
 # Next.js Dashboard
 
-A dashboard application for managing customers, revenue, and invoices. It demonstrates authenticated application flows, server-side data access, form validation, and a responsive dashboard UI built with Next.js.
+A responsive finance dashboard for viewing revenue, customers, and invoices. This project demonstrates production-style Next.js patterns: protected routes, server actions, validated forms, PostgreSQL data access, and a responsive Tailwind UI.
+
+## Links
+
+- **Source code:** [Jahnavi-16/nextjs-dashboard](https://github.com/Jahnavi-16/nextjs-dashboard)
+- **Live demo:** [Vercel project](https://vercel.com/jahnavis-projects-5bda3d56/nextjs-dashboard) *(deployment configuration is still required before a public preview is available)*
+- **Issue tracker:** [GitHub Issues](https://github.com/Jahnavi-16/nextjs-dashboard/issues)
+
+## Screenshots
+
+### Dashboard
+
+![Dashboard desktop preview](./public/hero-desktop.png)
+
+### Mobile layout
+
+![Dashboard mobile preview](./public/hero-mobile.png)
+
+The repository also includes an [Open Graph preview image](./public/opengraph-image.png) for link previews.
 
 ## Features
 
-- Credentials-based authentication with NextAuth
-- Protected dashboard routes
-- Revenue and invoice summaries
-- Customer and invoice tables with search and pagination
-- Create and edit invoice flows
-- PostgreSQL queries through the Vercel Postgres client
-- Zod validation for form input
-- Responsive layout with Tailwind CSS
+- Credentials-based sign-in with NextAuth.
+- Protected `/dashboard` routes with redirect handling.
+- Revenue, customer, and invoice summaries.
+- Customer and invoice tables with search and pagination.
+- Create and edit invoice workflows.
+- Server-side PostgreSQL reads through `@vercel/postgres`.
+- Zod validation for form input and actionable error states.
+- Responsive layouts for desktop and mobile.
+- Password verification with `bcryptjs`, avoiding native build dependencies.
 
-## Tech stack
+## Technology
 
-- Next.js
-- React and TypeScript
+- Next.js 15 App Router
+- React 19 and TypeScript
 - NextAuth
 - Vercel Postgres
 - Tailwind CSS
 - Zod
-- bcrypt
+- bcryptjs
+- pnpm
 
-## Run locally
+## Getting started
 
-You need Node.js 18 or newer and a PostgreSQL-compatible database.
+### Prerequisites
 
-```bash
-npm install
-npm run dev
-```
+- Node.js 18 or newer
+- pnpm 9 or newer
+- A PostgreSQL-compatible database
+- Seeded `users`, `customers`, `invoices`, and `revenue` tables
 
-Open http://localhost:3000.
-
-Configure the database and authentication values in your local environment before opening protected routes. The Vercel Postgres client expects the connection variables supplied by the Vercel Postgres integration. Add an authentication secret using the variable expected by your NextAuth deployment. Never commit real credentials.
-
-## Useful commands
+### Install and run
 
 ```bash
-npm run dev
-npm run build
-npm run start
-npm run lint
+git clone https://github.com/Jahnavi-16/nextjs-dashboard.git
+cd nextjs-dashboard
+pnpm install
+pnpm dev
 ```
 
-## Application areas
+Open [http://localhost:3000](http://localhost:3000).
 
-- `app/dashboard` — dashboard pages and invoice flows
-- `app/lib/data.ts` — database-backed reads
-- `app/lib/actions.ts` — validated server actions
-- `auth.ts` and `auth.config.ts` — authentication configuration
-- `app/ui` — reusable dashboard components
+### Environment variables
 
-## Verification
+Create a `.env.local` file. Configure the connection variables supplied by the Vercel Postgres integration and an authentication secret:
 
-After configuring the database, verify:
+```dotenv
+POSTGRES_URL=...
+POSTGRES_PRISMA_URL=...
+POSTGRES_URL_NON_POOLING=...
+POSTGRES_USER=...
+POSTGRES_HOST=...
+POSTGRES_PASSWORD=...
+POSTGRES_DATABASE=...
+AUTH_SECRET=replace-with-a-long-random-value
+```
 
-- Sign in with a valid seeded user.
-- View revenue, customers, and invoices.
-- Search and paginate invoice and customer tables.
-- Create, edit, and delete an invoice.
-- Confirm unauthenticated users are redirected away from protected pages.
-- Run `npm run build` before deployment. Invoice deletion remains a follow-up implementation item.
+Only include the variables provided by your database provider. Do not commit `.env.local`, credentials, or seeded passwords.
 
-## Current scope
+### Useful commands
 
-This repository is an application foundation and learning project. It expects a configured database and seeded data. Production deployment still requires environment-specific authentication, database, security, and observability configuration.
+```bash
+pnpm dev       # Start the development server
+pnpm lint      # Run ESLint
+pnpm build     # Create a production build
+pnpm start     # Serve the production build
+```
+
+## Architecture
+
+```mermaid
+flowchart TD
+  Browser --> Middleware
+  Middleware --> Auth[NextAuth credentials]
+  Auth --> ServerActions[Server actions]
+  ServerActions --> Validation[Zod validation]
+  ServerActions --> DB[(PostgreSQL)]
+  Browser --> Routes[App Router pages]
+  Routes --> Data[app/lib/data.ts]
+  Data --> DB
+  Routes --> UI[app/ui components]
+```
+
+Key boundaries:
+
+- `app/dashboard` contains protected pages and invoice flows.
+- `app/ui` contains reusable presentational components.
+- `app/lib/data.ts` contains database-backed reads.
+- `app/lib/actions.ts` contains validated mutations and cache revalidation.
+- `auth.ts`, `auth.config.ts`, and `middleware.ts` define authentication and route protection.
+- `public/` contains image assets used by the landing page and previews.
+
+## Verification checklist
+
+After configuring the database:
+
+1. Sign in with a seeded user at `/login`.
+2. Confirm unauthenticated users are redirected from `/dashboard`.
+3. View revenue, customers, and invoices.
+4. Search and paginate the customer and invoice tables.
+5. Create and edit an invoice.
+6. Run `pnpm lint` and `pnpm build` before deployment.
+
+## Limitations and next steps
+
+- The app requires a configured database and seeded data; there is no local mock-data mode.
+- Invoice deletion is intentionally left as a follow-up implementation item.
+- There is no automated test suite or CI workflow yet.
+- The Vercel project still needs environment variables and deployment configuration before a public demo can be shared.
+- Production hardening still needs rate limiting, audit logging, monitoring, and a documented database migration/seed process.
+- The dashboard currently uses credentials authentication only; OAuth and password-reset flows are not included.
