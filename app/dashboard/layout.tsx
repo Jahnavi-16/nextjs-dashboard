@@ -1,5 +1,10 @@
 import SideNav from '@/app/ui/dashboard/sidenav';
- 
+
+// Dashboard pages read from PostgreSQL at request time. Opt out of static
+// prerendering so deployment builds do not require production DB credentials.
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex h-screen flex-col md:flex-row md:overflow-hidden">
