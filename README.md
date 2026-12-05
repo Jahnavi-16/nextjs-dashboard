@@ -8,7 +8,7 @@ A dashboard application for managing customers, revenue, and invoices. It demons
 - Protected dashboard routes
 - Revenue and invoice summaries
 - Customer and invoice tables with search and pagination
-- Create, edit, and delete invoice flows
+- Create and edit invoice flows
 - PostgreSQL queries through the Vercel Postgres client
 - Zod validation for form input
 - Responsive layout with Tailwind CSS
@@ -62,7 +62,7 @@ After configuring the database, verify:
 - Search and paginate invoice and customer tables.
 - Create, edit, and delete an invoice.
 - Confirm unauthenticated users are redirected away from protected pages.
-- Run `npm run build` before deployment.
+- Run `npm run build` before deployment. Invoice deletion remains a follow-up implementation item.
 
 ## Current scope
 
