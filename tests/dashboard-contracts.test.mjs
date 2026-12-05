@@ -7,7 +7,7 @@ const read = (path) => readFileSync(path, 'utf8');
 test('invoice actions validate input and use parameterized database writes', () => {
   const actions = read('app/lib/actions.ts');
   assert.match(actions, /CreateInvoice = FormSchema\.omit/);
-  assert.match(actions, /amount\.number\(\)/);
+  assert.match(actions, /amount:\s+z\.coerce\s+\.number\(\)/s);
   assert.match(actions, /status: z\.enum\(\['pending', 'paid'\]/);
   assert.match(actions, /INSERT INTO invoices/);
   assert.match(actions, /UPDATE invoices/);
