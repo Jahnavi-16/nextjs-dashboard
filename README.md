@@ -5,7 +5,7 @@ A responsive finance dashboard for viewing revenue, customers, and invoices. Thi
 ## Links
 
 - **Source code:** [Jahnavi-16/nextjs-dashboard](https://github.com/Jahnavi-16/nextjs-dashboard)
-- **Live demo:** [Vercel project](https://vercel.com/jahnavis-projects-5bda3d56/nextjs-dashboard) *(deployment configuration is still required before a public preview is available)*
+- **Live demo:** [Vercel project](https://vercel.com/jahnavis-projects-5bda3d56/nextjs-dashboard) *(the build is verified; runtime database variables are still required for a usable preview)*
 - **Issue tracker:** [GitHub Issues](https://github.com/Jahnavi-16/nextjs-dashboard/issues)
 
 ## Screenshots
@@ -122,13 +122,13 @@ After configuring the database:
 3. View revenue, customers, and invoices.
 4. Search and paginate the customer and invoice tables.
 5. Create and edit an invoice.
-6. Run `pnpm lint` and `pnpm build` before deployment.
+6. Run `pnpm lint`, `pnpm test`, and `pnpm build` before deployment.
 
 ## Limitations and next steps
 
 - The app requires a configured database and seeded data; there is no local mock-data mode.
 - Invoice deletion is intentionally left as a follow-up implementation item.
-- There is no automated test suite or CI workflow yet.
+- The test runner and CI workflow are configured, but automated test cases are still a follow-up.
 - The Vercel project still needs environment variables and deployment configuration before a public demo can be shared.
 - Production hardening still needs rate limiting, audit logging, monitoring, and a documented database migration/seed process.
 - The dashboard currently uses credentials authentication only; OAuth and password-reset flows are not included.
