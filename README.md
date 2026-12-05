@@ -132,3 +132,22 @@ After configuring the database:
 - The Vercel project still needs environment variables and deployment configuration before a public demo can be shared.
 - Production hardening still needs rate limiting, audit logging, monitoring, and a documented database migration/seed process.
 - The dashboard currently uses credentials authentication only; OAuth and password-reset flows are not included.
+
+
+## Database migrations and seed data
+
+The repository keeps a repeatable baseline in `scripts/migrations/001_initial_schema.sql` and development fixtures in `scripts/seed.sql`.
+
+For a fresh PostgreSQL database:
+
+1. Copy `.env.example` to `.env.local` and fill in local values.
+2. Apply the migration with `psql "$POSTGRES_URL" -f scripts/migrations/001_initial_schema.sql`.
+3. Generate a bcrypt hash for a local demo password and uncomment the user insert in `scripts/seed.sql`.
+4. Run `psql "$POSTGRES_URL" -f scripts/seed.sql`.
+5. Start the app with `pnpm dev`.
+
+The seed file intentionally contains no usable password. For hosted deployments, run migrations and seed steps from a protected CI/job environment and store database credentials only in the host's secret manager.
+
+## Test coverage
+
+`pnpm test` runs `tests/dashboard-contracts.test.mjs`, which verifies the invoice validation/write paths, credential validation/password-hash checks, and safe database setup artifacts. These are fast contract tests; browser-level invoice workflows and a real database integration suite remain follow-up work.
